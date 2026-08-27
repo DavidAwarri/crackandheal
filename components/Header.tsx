@@ -12,15 +12,10 @@ export default function Header() {
   const menuItems = [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
-    { label: "Our Approach", href: "/approach" },
-    { label: "Meet the Team", href: "/team" },
     {
-      label: "Institutional Training",
-      href: "/institutional-training",
-      hasDropdown: true,
-    },
+      label: "Institutional Training", href: "/institutional-training"},
     { label: "Public Workshops", href: "/public-workshops" },
-    { label: "Community", href: "/community" },
+    { label: "Resources", href: "/resources" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -57,9 +52,6 @@ export default function Header() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  {item.hasDropdown && (
-                    <ChevronDown className="w-3.5 h-3.5 mt-0.5" />
-                  )}
 
                   {/* Active Indicator Bar */}
                   {isActive && (
@@ -113,7 +105,6 @@ export default function Header() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <span>{item.label}</span>
-                    {item.hasDropdown && <ChevronDown className="w-4 h-4" />}
                   </Link>
                 );
               })}

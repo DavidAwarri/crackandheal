@@ -3,15 +3,33 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import HeroSection from "../../components/HeroSection";
+import LocationMap from "../../components/LocationMap";
+import Link from "next/link";
 import {
   Mail,
   Phone,
   MapPin,
-  MessageSquare,
+  MessagesSquare,
   Users,
-  Shield,
+  ShieldCheck,
+  UserRound,
+  Building2,
+  Pencil,
+  Lock,
+  CalendarDays,
+  ChevronDown,
+  ArrowRight,
+  HandHeart,
 } from "lucide-react";
 import { useState } from "react";
+
+// Lusaka, Zambia. Update these when a street address is confirmed — the map
+// centres and drops its marker here.
+const LOCATION = {
+  lat: -15.3875,
+  lng: 28.3228,
+  label: "Map showing Crack and Heal in Lusaka, Zambia",
+};
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -19,7 +37,7 @@ export default function Contact() {
     email: "",
     phone: "",
     organization: "",
-    contactType: "i am contacting as a ...",
+    contactType: "",
     message: "",
     consent: false,
   });
@@ -40,191 +58,210 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Form submitted:", formState);
-    // Reset form
     setFormState({
       name: "",
       email: "",
       phone: "",
       organization: "",
-      contactType: "i am contacting as a ...",
+      contactType: "",
       message: "",
       consent: false,
     });
   };
 
+  const trustPoints = [
+    {
+      icon: MessagesSquare,
+      text: "We respond within 1–2 business days",
+    },
+    {
+      icon: Users,
+      text: "Personal, friendly, and helpful support",
+    },
+    {
+      icon: ShieldCheck,
+      text: "Your information is always confidential",
+    },
+  ];
+
+  const inputClass =
+    "w-full bg-white border border-stone-200 rounded-lg pl-11 pr-4 py-3.5 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors";
+  const iconClass =
+    "absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400 pointer-events-none";
+
   return (
-    <>
+    <div className="bg-[#FAF9F6] min-h-screen font-sans text-stone-800">
       <Header />
 
       {/* Hero Section */}
       <HeroSection
         label="CONTACT US"
-        title="We'd love to hear from you."
+        title={
+          <>
+            We&apos;d love to
+            <br />
+            hear from you.
+          </>
+        }
         description="Whether you're a parent, educator, school leader, or organization, we're here to support you. Reach out and let's start a conversation."
         imageUrl="/images/contact-hero.png"
-        imageAlt="Coffee cup and notebook on desk"
-      />
-
-      {/* Intro Section */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20 border-t border-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
-            {[
-              {
-                icon: MessageSquare,
-                title: "Quick Response",
-                desc: "We respond within 1-2 business days",
-              },
-              {
-                icon: Users,
-                title: "Personal & Friendly Support",
-                desc: "Our team is here to help and listen",
-              },
-              {
-                icon: Shield,
-                title: "Your Information is Confidential",
-                desc: "Your privacy is always protected",
-              },
-            ].map(({ icon: Icon, title, desc }, idx) => (
-              <div key={idx} className="text-center">
-                <Icon className="w-8 h-8 text-primary mx-auto mb-3" />
-                <h3 className="font-semibold text-foreground mb-1">{title}</h3>
-                <p className="text-sm text-foreground/70">{desc}</p>
-              </div>
-            ))}
-          </div>
+        imageAlt="Coffee cup and notebook on a desk"
+      >
+        <div className="grid grid-cols-3 divide-x divide-stone-300 max-w-lg">
+          {trustPoints.map(({ icon: Icon, text }, idx) => (
+            <div key={idx} className="px-4 first:pl-0 last:pr-0">
+              <Icon className="w-7 h-7 text-primary mb-3" />
+              <p className="text-xs text-stone-600 leading-relaxed">{text}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </HeroSection>
 
-      {/* Contact Form and Info */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      {/* Form & Other Ways to Reach Us */}
+      <section className="bg-[#FAF9F6] py-12 lg:py-16">
+        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Form */}
-            <div className="bg-muted/20 rounded-lg p-8">
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
+            <div className="lg:col-span-8 bg-white rounded-xl shadow-sm border border-stone-100 p-8 sm:p-10">
+              <h2 className="text-xs sm:text-sm font-bold tracking-widest text-stone-800 uppercase mb-3">
                 Send Us a Message
               </h2>
-              <p className="text-foreground/80 mb-6">
+              <p className="text-sm text-stone-600 mb-8">
                 Fill out the form below and we&apos;ll get back to you soon.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Your Name <span className="text-primary">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formState.name}
-                    onChange={handleChange}
-                    placeholder="Enter your name"
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    required
-                  />
-                </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Name */}
+                  <div className="relative">
+                    <label htmlFor="name" className="sr-only">
+                      Your name (required)
+                    </label>
+                    <UserRound className={iconClass} />
+                    <input
+                      id="name"
+                      type="text"
+                      name="name"
+                      value={formState.name}
+                      onChange={handleChange}
+                      placeholder="Your Name *"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
 
-                {/* Email */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Email Address <span className="text-primary">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formState.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    required
-                  />
-                </div>
+                  {/* Email */}
+                  <div className="relative">
+                    <label htmlFor="email" className="sr-only">
+                      Email address (required)
+                    </label>
+                    <Mail className={iconClass} />
+                    <input
+                      id="email"
+                      type="email"
+                      name="email"
+                      value={formState.email}
+                      onChange={handleChange}
+                      placeholder="Email Address *"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
 
-                {/* Phone */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formState.phone}
-                    onChange={handleChange}
-                    placeholder="Enter your phone number"
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  />
+                  {/* Phone */}
+                  <div className="relative">
+                    <label htmlFor="phone" className="sr-only">
+                      Phone number
+                    </label>
+                    <Phone className={iconClass} />
+                    <input
+                      id="phone"
+                      type="tel"
+                      name="phone"
+                      value={formState.phone}
+                      onChange={handleChange}
+                      placeholder="Phone Number"
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Contact Type */}
+                  <div className="relative">
+                    <label htmlFor="contactType" className="sr-only">
+                      I am contacting as a (required)
+                    </label>
+                    <UserRound className={iconClass} />
+                    <select
+                      id="contactType"
+                      name="contactType"
+                      value={formState.contactType}
+                      onChange={handleChange}
+                      className={`${inputClass} appearance-none cursor-pointer ${
+                        formState.contactType ? "" : "text-stone-400"
+                      }`}
+                      required
+                    >
+                      <option value="" disabled>
+                        I am contacting as a... *
+                      </option>
+                      <option value="parent">Parent</option>
+                      <option value="educator">Educator</option>
+                      <option value="school-leader">
+                        School Leader / Organization
+                      </option>
+                      <option value="other">Other</option>
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400 pointer-events-none" />
+                  </div>
                 </div>
 
                 {/* Organization */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    Organization / School (if applicable)
+                <div className="relative">
+                  <label htmlFor="organization" className="sr-only">
+                    Organization or school
                   </label>
+                  <Building2 className={iconClass} />
                   <input
+                    id="organization"
                     type="text"
                     name="organization"
                     value={formState.organization}
                     onChange={handleChange}
-                    placeholder="Enter your organization or school"
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    placeholder="Organization / School (if applicable)"
+                    className={inputClass}
                   />
                 </div>
 
-                {/* Contact Type */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    I am contacting as a ...{" "}
-                    <span className="text-primary">*</span>
-                  </label>
-                  <select
-                    name="contactType"
-                    value={formState.contactType}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    required
-                  >
-                    <option value="i am contacting as a ...">
-                      Select an option
-                    </option>
-                    <option value="parent">Parent</option>
-                    <option value="educator">Educator</option>
-                    <option value="school-leader">
-                      School Leader / Organization
-                    </option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
                 {/* Message */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-2">
-                    How can we support you?{" "}
-                    <span className="text-primary">*</span>
+                <div className="relative">
+                  <label htmlFor="message" className="sr-only">
+                    How can we support you? (required)
                   </label>
+                  <Pencil className="absolute left-4 top-4 w-4 h-4 text-stone-400 pointer-events-none" />
                   <textarea
+                    id="message"
                     name="message"
                     value={formState.message}
                     onChange={handleChange}
-                    placeholder="Tell us more about how we can help"
+                    placeholder="How can we support you? *"
                     rows={5}
-                    className="w-full px-4 py-3 rounded-lg border border-muted bg-white text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
+                    className={`${inputClass} resize-none`}
                     required
                   />
                 </div>
 
                 {/* Consent */}
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 pt-2">
                   <input
+                    id="consent"
                     type="checkbox"
                     name="consent"
                     checked={formState.consent}
                     onChange={handleChange}
-                    className="mt-1 w-4 h-4 rounded border-muted text-primary focus:ring-primary"
+                    className="mt-0.5 w-4 h-4 rounded border-stone-300 accent-primary focus:ring-2 focus:ring-primary/20"
                     required
                   />
-                  <label className="text-sm text-foreground/80">
+                  <label htmlFor="consent" className="text-sm text-stone-600">
                     I agree to be contacted by Crack and Heal regarding my
                     inquiry.
                   </label>
@@ -233,132 +270,191 @@ export default function Contact() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-colors"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 rounded-md font-semibold transition-colors shadow-sm"
                 >
                   Send Message
                 </button>
 
-                {/* Privacy Notice */}
-                <p className="text-xs text-foreground/60 flex items-start gap-1">
-                  <Shield className="w-3 h-3 flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-stone-500 flex items-start gap-2">
+                  <Lock className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   We respect your privacy. Your information will never be
                   shared.
                 </p>
               </form>
             </div>
 
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
-                  Other Ways to Reach Us
-                </h2>
-              </div>
+            {/* Other Ways to Reach Us */}
+            <div className="lg:col-span-4 bg-white rounded-xl shadow-sm border border-stone-100 p-8 sm:p-10">
+              <h2 className="text-xs sm:text-sm font-bold tracking-widest text-stone-800 uppercase mb-8">
+                Other Ways to Reach Us
+              </h2>
 
-              {/* Email */}
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <Mail className="w-6 h-6 text-primary" />
-                  <h3 className="font-semibold text-foreground">Email Us</h3>
+              <div className="space-y-8">
+                {/* Email */}
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#F1F2EC] rounded-full flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-800 text-sm mb-1">
+                      Email Us
+                    </h3>
+                    <a
+                      href="mailto:hello@crackandheal.com"
+                      className="text-sm text-stone-700 hover:text-primary transition-colors"
+                    >
+                      hello@crackandheal.com
+                    </a>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      We aim to reply within 1–2 business days.
+                    </p>
+                  </div>
                 </div>
-                <a
-                  href="mailto:hello@crackandheal.com"
-                  className="text-primary hover:underline font-medium"
-                >
-                  hello@crackandheal.com
-                </a>
-                <p className="text-sm text-foreground/70 mt-2">
-                  We aim to reply within 1-2 business days.
-                </p>
-              </div>
 
-              {/* Phone */}
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <Phone className="w-6 h-6 text-primary" />
-                  <h3 className="font-semibold text-foreground">
-                    Call / WhatsApp
-                  </h3>
+                {/* Phone */}
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#F1F2EC] rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-800 text-sm mb-1">
+                      Call / WhatsApp
+                    </h3>
+                    <a
+                      href="tel:+260000000000"
+                      className="text-sm text-stone-700 hover:text-primary transition-colors"
+                    >
+                      +260 000 000 000
+                    </a>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      Mon – Fri: 8:00 AM – 5:00 PM (CAT)
+                    </p>
+                  </div>
                 </div>
-                <a
-                  href="tel:+260000000000"
-                  className="text-primary hover:underline font-medium"
-                >
-                  +260 000 000 000
-                </a>
-                <p className="text-sm text-foreground/70 mt-2">
-                  Mon - Fri: 8:00 AM – 5:00 PM (SCAT)
-                </p>
-              </div>
 
-              {/* Location */}
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <MapPin className="w-6 h-6 text-primary" />
-                  <h3 className="font-semibold text-foreground">Visit Us</h3>
+                {/* Location */}
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#F1F2EC] rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-800 text-sm mb-1">
+                      Visit Us
+                    </h3>
+                    <p className="text-sm text-stone-700">Lusaka, Zambia</p>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      By appointment only.
+                    </p>
+                  </div>
                 </div>
-                <p className="text-foreground/80">Lusaka, Zambia</p>
-                <p className="text-sm text-foreground/70 mt-2">
-                  By appointment only.
-                </p>
-              </div>
 
-              {/* Testimonial Box */}
-              <div className="bg-primary text-primary-foreground rounded-lg p-6 mt-8">
-                <h3 className="font-bold text-lg mb-3">Book a Consultation</h3>
-                <p className="text-sm text-primary-foreground/90 mb-4">
-                  Schedule a free 20-minute call to discuss your needs.
-                </p>
-                <button className="w-full bg-primary-foreground hover:bg-primary-foreground/90 text-primary px-4 py-2 rounded-lg font-semibold transition-colors text-sm">
-                  Book Now →
-                </button>
+                {/* Book a Consultation */}
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#F1F2EC] rounded-full flex items-center justify-center flex-shrink-0">
+                    <CalendarDays className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-stone-800 text-sm mb-1">
+                      Book a Consultation
+                    </h3>
+                    <p className="text-xs text-stone-600 leading-relaxed mb-3">
+                      Schedule a free 20-minute call to discuss your needs.
+                    </p>
+                    <Link
+                      href="/institutional-training"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                    >
+                      Book Now
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Location Map Section */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20 border-t border-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">
-            Our Location
-          </h2>
-          <p className="text-foreground/80 mb-8">Find us in Lusaka, Zambia</p>
+      {/* Our Location */}
+      <section className="bg-[#FAF9F6] pb-12 lg:pb-16">
+        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden grid grid-cols-1 lg:grid-cols-3">
+            {/* Info */}
+            <div className="p-8 sm:p-10 flex flex-col">
+              <h2 className="text-xs sm:text-sm font-bold tracking-widest text-stone-800 uppercase mb-8">
+                Our Location
+              </h2>
 
-          <div className="bg-muted/30 rounded-lg h-80 md:h-96 overflow-hidden">
-            <img
-              src="/images/location-map.png"
-              alt="Map of Lusaka, Zambia"
-              className="w-full h-full object-cover"
-            />
-          </div>
+              <div className="flex items-start gap-4 mb-6">
+                <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-semibold text-stone-800">
+                    Lusaka, Zambia
+                  </p>
+                  <p className="text-xs text-stone-500 mt-1">
+                    By appointment only
+                  </p>
+                </div>
+              </div>
 
-          <div className="mt-6 p-6 bg-muted/20 rounded-lg">
-            <p className="text-foreground/80">
-              We work with schools, organizations, and communities across Zambia
-              and beyond.
-            </p>
+              <p className="text-sm text-stone-600 leading-relaxed mb-6">
+                We work with schools, organizations, and communities across
+                Zambia and beyond.
+              </p>
+
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${LOCATION.lat},${LOCATION.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline mt-auto self-start"
+              >
+                Get Directions
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Map */}
+            <div className="lg:col-span-2 h-72 sm:h-80 lg:h-auto lg:min-h-[380px]">
+              <LocationMap
+                lat={LOCATION.lat}
+                lng={LOCATION.lng}
+                label={LOCATION.label}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20 border-t border-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-primary text-primary-foreground rounded-2xl p-8 sm:p-12 text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">
-              Let&apos;s work together to support teenagers.
-            </h2>
-            <p className="text-lg mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-              Every conversation is the first step toward creating safer,
-              healthier spaces for young people to grow and thrive.
-            </p>
+      {/* Bottom CTA */}
+      <section className="bg-[#FAF9F6] pb-12 lg:pb-20">
+        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#F4F5F0] rounded-2xl px-6 py-10 sm:px-10 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="flex items-start gap-5">
+              <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                <HandHeart className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h2 className="font-serif font-bold text-2xl lg:text-3xl text-stone-800 mb-2 leading-tight text-balance">
+                  Let&apos;s work together to support teenagers.
+                </h2>
+                <p className="text-sm text-stone-700 leading-relaxed">
+                  Every conversation is the first step toward creating safer,
+                  healthier spaces for young people to grow and thrive.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/institutional-training"
+              className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 rounded-md text-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0"
+            >
+              Explore Our Services
+            </Link>
           </div>
         </div>
       </section>
 
       <Footer />
-    </>
+    </div>
   );
 }
