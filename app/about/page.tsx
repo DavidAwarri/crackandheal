@@ -7,7 +7,6 @@ import {
   Users,
   ShieldCheck,
   Handshake,
-  BookOpen,
   MessageCircle,
   Lightbulb,
   Leaf,
@@ -18,82 +17,77 @@ export default function About() {
   const values = [
     {
       icon: Heart,
-      label: "Compassion",
-      desc: "We lead with empathy and understanding.",
+      label: "Empathy",
+      desc: "We seek to understand people’s experiences with curiosity and compassion, responding without rushing to judgment.",
     },
     {
       icon: Users,
       label: "Empowerment",
-      desc: "We build confidence in adults.",
-    },
-    {
-      icon: ShieldCheck,
-      label: "Integrity",
-      desc: "We are honest and reliable.",
+      desc: "We help adults build the knowledge, skills, and confidence to respond to adolescent wellbeing with greater understanding and care.",
     },
     {
       icon: Handshake,
-      label: "Collaboration",
-      desc: "We believe in working together.",
+      label: "Inclusion",
+      desc: "We value different backgrounds, perspectives, and experiences, working to make our learning spaces welcoming and accessible.",
+    },
+    {
+      icon: ShieldCheck,
+      label: "Confidentiality",
+      desc: "We handle personal information and shared experiences with care, respecting privacy and the boundaries of trust.",
     },
   ];
 
   const approach = [
     {
-      icon: BookOpen,
-      title: "Evidence-Informed",
-      desc: "We use proven research and best practices to inform our trainings and workshops.",
-    },
-    {
       icon: ShieldCheck,
       title: "Trauma-Informed",
-      desc: "We create safe, respectful spaces where everyone feels seen and valued.",
+      desc: "We consider how adversity and difficult experiences can affect people, prioritising safety, trust, choice, and respectful engagement.",
     },
     {
       icon: MessageCircle,
       title: "Conversation-Based",
-      desc: "We believe meaningful change happens through open dialogue and reflection.",
+      desc: "We create opportunities for open dialogue, reflection, and shared learning, recognising that meaningful understanding grows when people can engage honestly.",
     },
     {
       icon: Lightbulb,
       title: "Practical & Relevant",
-      desc: "We focus on real-life strategies that can be applied immediately in homes and schools.",
+      desc: "We focus on usable strategies that adults can apply in everyday interactions, relationships, classrooms, and caregiving situations.",
     },
     {
       icon: Users,
       title: "Collaborative",
-      desc: "We partner with families, educators, schools, and communities to create lasting impact.",
+      desc: "We work with parents, caregivers, educators, schools, and community partners to strengthen the support available to adolescents.",
     },
   ];
 
   const team = [
     {
-      name: "Tawali M.",
-      role: "Founder & Lead Facilitator",
-      bio: "Psychologist | Mental Health Advocate",
+      name: "Esther Wekoto",
+      role: "Founder & Executive Director",
+      bio: "Adolescent Wellbeing Advocate | Trauma-Informed Care",
       description:
-        "Tawali is passionate about adolescent wellbeing and creating supportive environments where young people and the adults in their lives can thrive.",
+        "Esther founded Crack & Heal to help equip the adults around adolescents with the understanding and practical skills to respond to their wellbeing with greater care. She leads CH’s strategic direction, program development, and partnerships, drawing on her background in criminal justice studies, psychology, and trauma-informed care.",
     },
     {
-      name: "Esther K.",
-      role: "Facilitator & Trainer",
-      bio: "Counsellor | Trainer",
+      name: "Neema Mtawali",
+      role: "Lead Program Facilitator",
+      bio: "Program Facilitation | Counselor",
       description:
-        "Esther specializes in communication, relationship building, and emotional wellbeing in schools and families.",
+        "Neema supports the development and delivery of CH’s learning experiences, helping translate key concepts about adolescent wellbeing into engaging, practical conversations and activities for adults.",
     },
     {
-      name: "Brian O.",
-      role: "Facilitator & Trainer",
-      bio: "Social Worker | Trainer",
+      name: "Fiona Omondi",
+      role: "Licensed Psychologist",
+      bio: "Psychological Practice | Training",
       description:
-        "Brian brings expertise in youth support, safeguarding, and community development.",
+        "Fiona brings psychological expertise to CH’s educational work, contributing professional insight to workshops and training on adolescent wellbeing and emotional distress. She also facilitates therapy independently through her professional practice.",
     },
     {
-      name: "Mwiya S.",
-      role: "Facilitator & Trainer",
-      bio: "Educator | Youth Mentor",
+      name: "David Awarri",
+      role: "Digital & Technical Support",
+      bio: "Website Support | Digital Operations",
       description:
-        "Mwiya is an educator and mentor who is committed to empowering adults to support teenagers with understanding and confidence.",
+        "David supports Crack & Heal’s digital presence by helping maintain and improve its website and providing technical assistance that supports the initiative’s day-to-day operations.",
     },
   ];
 
@@ -103,7 +97,7 @@ export default function About() {
 
       {/* Hero Section */}
       <HeroSection
-        label="ABOUT US"
+        label="ABOUT CRACK & HEAL"
         title={
           <>
             Our story.
@@ -111,21 +105,21 @@ export default function About() {
             Our purpose.
           </>
         }
-        description="Crack and Heal was founded to create safe, supportive spaces where adults can gain the knowledge, skills, and confidence they need to support teenagers through life's challenges."
+        description="Crack & Heal was founded on the belief that adolescents thrive when the adults around them are equipped with the understanding, skills, and confidence to support their wellbeing. Through practical workshops and training, we help parents, caregivers, and educators respond to adolescent wellbeing with greater understanding and care."
         imageUrl="/images/about-hero.png"
         imageAlt="Team of facilitators in a supportive meeting"
       >
         <div className="flex items-center gap-3">
           <Leaf className="w-5 h-5 text-primary flex-shrink-0" />
           <p className="text-stone-700 text-sm font-medium">
-            Supporting the adults who support teenagers.
+            Supporting the adults who support adolescents.
           </p>
         </div>
       </HeroSection>
 
       {/* Our Story Section */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <img
               src="/images/story-plant.png"
@@ -135,39 +129,61 @@ export default function About() {
 
             <div>
               <h3 className="text-xs font-bold tracking-widest text-stone-600 uppercase mb-6">
-                Our Story
+                Our Story, Our Purpose
               </h3>
               <h2 className="text-3xl lg:text-4xl font-bold text-primary mb-6 leading-tight font-serif text-balance">
-                Adults deserve support too.
+                The Experience That Shaped Our Purpose
               </h2>
 
               <div className="space-y-6">
                 <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
-                  The teenage years are a time of change, pressure, and big
-                  emotions. When adults understand more and respond with the
-                  right tools, teenagers feel safer, more supported, and more
-                  able to thrive.
+                  Crack & Heal’s story is rooted in the personal experience of
+                  its founder, Esther Wekoto. During her high school years,
+                  Esther experienced depression amid academic pressure and
+                  challenges connected to earlier experiences in her life. She
+                  struggled with more than she knew how to explain, and at
+                  times, her distress led to self-harming behaviour.
                 </p>
 
                 <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
-                  Crack and Heal was born from a simple belief: parents,
-                  teachers, and school leaders are often doing their best, yet
-                  many feel uncertain about how to navigate the challenges
-                  teenagers face today.
+                  A turning point came when she reached out to a teacher who
+                  had previously worked with mental health organisations. His
+                  exposure to mental health work had given him some
+                  understanding of the challenges young people can face, and
+                  Esther believes this helped him respond with the care and
+                  understanding she needed.
                 </p>
 
                 <div className="flex items-start gap-4 pt-2">
                   <Leaf className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <p className="text-lg text-primary italic font-serif">
-                    We exist to change that.
+                    This is why Crack &amp; Heal exists.
                   </p>
                 </div>
 
                 <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
-                  We walk alongside the adults who show up for teenagers every
-                  day—equipping them with practical, evidence-informed tools
-                  that make a difference in relationships, classrooms, and
-                  communities.
+                  That experience shaped her understanding of the role adults
+                  can play in an adolescent’s life. It showed her how
+                  important it is for young people to have access to adults
+                  who can recognise distress, respond with understanding, and
+                  help them find appropriate support. It also highlighted a
+                  wider need: support should not depend on whether a young
+                  person happens to find someone who knows what to do.
+                </p>
+                <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
+                  Founded on the belief that adolescents thrive when the adults
+                  around them are equipped to support their wellbeing, Crack &
+                  Heal works to bridge this gap. Through practical,
+                  evidence-informed workshops, institutional training, and
+                  community learning experiences, CH equips parents,
+                  caregivers, and educators with the knowledge, skills, and
+                  confidence to respond to adolescent wellbeing with greater
+                  care.
+                </p>
+                <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
+                  Because every young person deserves the chance to be met
+                  with understanding, and every adult supporting them deserves
+                  the opportunity to learn how.
                 </p>
               </div>
             </div>
@@ -177,7 +193,7 @@ export default function About() {
 
       {/* Mission & Values */}
       <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
             {/* Mission */}
             <div className="lg:col-span-5 pr-0 lg:pr-6">
@@ -188,12 +204,13 @@ export default function About() {
                 <Users className="w-8 h-8 text-primary" />
               </div>
               <h2 className="text-2xl lg:text-3xl font-bold text-primary mb-6 leading-tight font-serif text-balance">
-                Equipping the people who shape teenagers' lives.
+                Equipping the people who shape teenagers&apos; lives.
               </h2>
               <p className="text-stone-700 leading-relaxed text-sm lg:text-base">
-                To equip parents, teachers, and schools with practical,
-                evidence-informed tools to understand and support teenage
-                emotional and mental wellbeing.
+                To empower parents, caregivers, educators, and organizations
+                with the knowledge, skills, and confidence to support
+                adolescent wellbeing through practical, trauma-informed
+                learning experiences.
               </p>
             </div>
 
@@ -226,8 +243,8 @@ export default function About() {
       </section>
 
       {/* Approach */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="approach" className="bg-white py-16 lg:py-24">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             Our Approach
@@ -235,10 +252,10 @@ export default function About() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-6" />
           <p className="text-center text-stone-700 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Everything we do is guided by research, shaped by experience, and
+            Everything we do is guided by research, informed by experience, and
             grounded in compassion.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {approach.map(({ icon: Icon, title, desc }, idx) => (
               <div
                 key={idx}
@@ -258,8 +275,8 @@ export default function About() {
       </section>
 
       {/* Meet the Team */}
-      <section className="bg-[#e8e9e2] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="team" className="bg-[#e8e9e2] py-16 lg:py-24">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             Meet the Team
@@ -267,11 +284,13 @@ export default function About() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-6" />
           <h2 className="text-3xl lg:text-4xl font-bold text-primary mb-4 text-center font-serif text-balance">
-            The people behind Crack and Heal
+            The People Behind Crack &amp; Heal
           </h2>
           <p className="text-center text-stone-700 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Our facilitators bring professional expertise, lived experience, and
-            a deep passion for supporting teenagers.
+            Our team brings together program leadership, psychological
+            expertise, facilitation, and technical support to deliver
+            meaningful learning experiences for the adults who support
+            adolescents.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -307,7 +326,7 @@ export default function About() {
 
       {/* Call to Action Section (Split Design) */}
       <section className="py-12 lg:py-16 bg-white">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row overflow-hidden rounded-2xl bg-[#F4F5F0]">
             {/* Image Side */}
             <div className="lg:w-[45%] h-64 sm:h-80 lg:h-auto">
@@ -324,12 +343,13 @@ export default function About() {
                 <Leaf className="w-7 h-7 text-white" />
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-800 mb-4 leading-tight">
-                Ready to get started?
+                Ready to strengthen the support around adolescents?
               </h2>
               <p className="text-stone-700 mb-8 leading-relaxed text-sm sm:text-base max-w-lg">
-                Join us in creating safer, healthier spaces for teenagers and
-                the adults who support them. Whether you're a parent, teacher,
-                or school leader, you don't have to navigate this alone.
+                Whether you&apos;re a parent, caregiver, educator, or school
+                leader, CH offers practical learning experiences to help you
+                better understand adolescent wellbeing and respond with
+                greater care.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
@@ -337,7 +357,7 @@ export default function About() {
                   className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 rounded-md text-sm font-semibold transition-colors"
                 >
                   <Landmark className="w-4 h-4 mr-2" />
-                  Bring a Workshop to Your School
+                  Bring CH to Your School
                 </Link>
                 <Link
                   href="/public-workshops"

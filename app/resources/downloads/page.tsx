@@ -6,148 +6,27 @@ import {
   GraduationCap,
   ShieldCheck,
   MessageCircle,
-  Brain,
+  Heart,
   FileText,
   Leaf,
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
+import DownloadPlaceholder from "../../../components/DownloadPlaceholder";
+import { downloadCategories } from "../../../lib/resource-content";
 
 export default function AllDownloads() {
-  const downloadsByCategory = [
-    {
-      category: "For Parents",
-      icon: Users,
-      downloads: [
-        {
-          title: "Conversation Starters with Teens",
-          size: "1.2 MB",
-          type: "PDF",
-        },
-        {
-          title: "Parenting Through Teen Challenges",
-          size: "2.3 MB",
-          type: "PDF",
-        },
-        {
-          title: "Building Confidence in Your Teen",
-          size: "1.6 MB",
-          type: "PDF",
-        },
-        {
-          title: "Creating a Safe Home Environment",
-          size: "0.9 MB",
-          type: "PDF",
-        },
-      ],
-    },
-    {
-      category: "For Educators",
-      icon: GraduationCap,
-      downloads: [
-        {
-          title: "Classroom Strategies for Emotional Wellbeing",
-          size: "2.1 MB",
-          type: "PDF",
-        },
-        {
-          title: "Supporting Student Mental Health",
-          size: "1.8 MB",
-          type: "PDF",
-        },
-        {
-          title: "Trauma-Informed Teaching Guide",
-          size: "2.7 MB",
-          type: "PDF",
-        },
-        {
-          title: "Creating Inclusive Classroom Spaces",
-          size: "1.4 MB",
-          type: "PDF",
-        },
-      ],
-    },
-    {
-      category: "Mental Health Basics",
-      icon: ShieldCheck,
-      downloads: [
-        { title: "Understanding Teen Anxiety", size: "1.3 MB", type: "PDF" },
-        {
-          title: "Depression in Adolescents: A Guide",
-          size: "1.9 MB",
-          type: "PDF",
-        },
-        {
-          title: "Recognizing Signs of Stress in Teenagers",
-          size: "1.5 MB",
-          type: "PDF",
-        },
-        {
-          title: "Mental Health Resources and Support",
-          size: "2.2 MB",
-          type: "PDF",
-        },
-      ],
-    },
-    {
-      category: "Communication",
-      icon: MessageCircle,
-      downloads: [
-        { title: "Guide to Active Listening", size: "0.9 MB", type: "PDF" },
-        {
-          title: "Difficult Conversations with Teens",
-          size: "1.7 MB",
-          type: "PDF",
-        },
-        {
-          title: "Non-Verbal Communication Guide",
-          size: "1.2 MB",
-          type: "PDF",
-        },
-        {
-          title: "Creating Emotionally Safe Spaces",
-          size: "1.1 MB",
-          type: "PDF",
-        },
-      ],
-    },
-    {
-      category: "Emotions & Behavior",
-      icon: Brain,
-      downloads: [
-        { title: "Understanding Teen Emotions", size: "1.5 MB", type: "PDF" },
-        {
-          title: "Managing Anger and Frustration",
-          size: "1.1 MB",
-          type: "PDF",
-        },
-        {
-          title: "Self-Care Checklist for Busy Adults",
-          size: "0.8 MB",
-          type: "DOCX",
-        },
-        { title: "Emotional Resilience Toolkit", size: "2.4 MB", type: "PDF" },
-      ],
-    },
-    {
-      category: "Community & Culture",
-      icon: Users,
-      downloads: [
-        {
-          title: "Creating Inclusive Communities",
-          size: "2.6 MB",
-          type: "PDF",
-        },
-        { title: "Building Compassionate Spaces", size: "1.9 MB", type: "PDF" },
-        {
-          title: "Cultural Sensitivity in Schools",
-          size: "2.1 MB",
-          type: "PDF",
-        },
-        { title: "Community Engagement Guide", size: "1.8 MB", type: "PDF" },
-      ],
-    },
+  const categoryIcons = [
+    Users,
+    GraduationCap,
+    ShieldCheck,
+    MessageCircle,
+    Heart,
   ];
+  const downloadsByCategory = downloadCategories.map((category, index) => ({
+    ...category,
+    icon: categoryIcons[index],
+  }));
 
   const totalDownloads = downloadsByCategory.reduce(
     (sum, { downloads }) => sum + downloads.length,
@@ -160,7 +39,7 @@ export default function AllDownloads() {
 
       {/* Page Header */}
       <section className="bg-[#FAF9F6] py-12 lg:py-16">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <Link
             href="/resources"
             className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:underline mb-8"
@@ -178,8 +57,9 @@ export default function AllDownloads() {
                 All downloads.
               </h1>
               <p className="text-stone-700 leading-relaxed text-sm lg:text-base max-w-xl">
-                Our complete library of guides, checklists, and tools—organized
-                by topic and free to use.
+                Browse practical resource guides by topic. The downloadable
+                files are clearly marked temporary placeholders until the
+                finished PDFs are ready.
               </p>
             </div>
 
@@ -195,11 +75,11 @@ export default function AllDownloads() {
 
       {/* Downloads by Category */}
       <section className="bg-white py-16 lg:py-24 border-t border-stone-100">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="space-y-16">
             {downloadsByCategory.map(
-              ({ category, icon: Icon, downloads }, catIdx) => (
-                <div key={catIdx}>
+            ({ id, category, icon: Icon, downloads }) => (
+              <div key={id} id={id}>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 bg-[#F1F2EC] rounded-full flex items-center justify-center flex-shrink-0">
                       <Icon className="w-5 h-5 text-primary" />
@@ -214,7 +94,7 @@ export default function AllDownloads() {
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {downloads.map(({ title, type, size }, idx) => (
+                    {downloads.map(({ title, description }, idx) => (
                       <div
                         key={idx}
                         className="bg-[#F4F5F0] rounded-xl border border-stone-100 p-5 flex items-center gap-4 hover:shadow-md transition-shadow"
@@ -222,7 +102,7 @@ export default function AllDownloads() {
                         <div className="w-12 h-12 bg-white rounded-lg flex flex-col items-center justify-center flex-shrink-0">
                           <FileText className="w-4 h-4 text-primary" />
                           <span className="text-[9px] font-bold text-primary tracking-wide mt-0.5">
-                            {type === "DOCX" ? "DOC" : type}
+                            PDF
                           </span>
                         </div>
 
@@ -231,16 +111,20 @@ export default function AllDownloads() {
                             {title}
                           </h3>
                           <p className="text-xs text-stone-500 mt-1">
-                            {type} • {size}
+                            Temporary placeholder PDF
                           </p>
                         </div>
 
-                        <button
-                          type="button"
+                        <DownloadPlaceholder
+                          title={title}
+                          description={description}
+                          fileName={`${title
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]+/g, "-")
+                            .replace(/^-|-$/g, "")}-placeholder.pdf`}
+                          label="Download"
                           className="bg-white border border-stone-300 text-stone-800 hover:border-primary hover:text-primary px-5 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0"
-                        >
-                          Download
-                        </button>
+                        />
                       </div>
                     ))}
                   </div>
@@ -253,7 +137,7 @@ export default function AllDownloads() {
 
       {/* Bottom CTA */}
       <section className="bg-[#FAF9F6] py-12 lg:py-20">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="rounded-2xl bg-[#F4F5F0] px-6 py-12 sm:p-16 flex flex-col items-center text-center">
             <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center mb-6">
               <Leaf className="w-7 h-7 text-white" />

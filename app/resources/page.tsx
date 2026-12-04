@@ -7,132 +7,56 @@ import {
   GraduationCap,
   ShieldCheck,
   MessageCircle,
-  Brain,
+  Heart,
   FileText,
-  Play,
-  BookOpen,
-  Atom,
-  Library,
   Leaf,
   ArrowRight,
 } from "lucide-react";
+import DownloadPlaceholder from "../../components/DownloadPlaceholder";
+import VideoLearningList from "../../components/VideoLearningList";
+import { downloadCategories, resourceVideos } from "../../lib/resource-content";
 
 export default function Resources() {
   const topics = [
     {
       icon: Users,
-      label: "For Parents",
-      desc: "Practical tips and strategies to support your teenager with confidence.",
+      id: "for-parents-caregivers",
+      label: "For Parents & Caregivers",
+      desc: "Practical guidance for understanding your teenager, strengthening trust, and responding to everyday challenges with care.",
     },
     {
       icon: GraduationCap,
-      label: "For Educators",
-      desc: "Tools and insights to create supportive school environments.",
+      id: "for-educators-schools",
+      label: "For Educators & Schools",
+      desc: "Tools to help educators understand students’ needs, respond to signs of distress, and foster supportive learning environments.",
     },
     {
       icon: ShieldCheck,
-      label: "Mental Health Basics",
-      desc: "Understand key concepts that support teenage emotional wellbeing.",
+      id: "understanding-adolescent-wellbeing",
+      label: "Understanding Adolescent Wellbeing",
+      desc: "Build a clearer understanding of adolescent development, emotional wellbeing, stress, and common challenges.",
     },
     {
       icon: MessageCircle,
-      label: "Communication",
-      desc: "Build stronger connections through open and respectful conversations.",
+      id: "communication-connection",
+      label: "Communication & Connection",
+      desc: "Explore ways to listen, navigate difficult conversations, build trust, and respond without rushing to judgment.",
     },
     {
-      icon: Brain,
-      label: "Emotions & Behavior",
-      desc: "Help teenagers navigate big emotions and everyday challenges.",
-    },
-    {
-      icon: Users,
-      label: "Community & Culture",
-      desc: "Create inclusive, compassionate, and connected communities.",
+      icon: Heart,
+      id: "wellbeing-for-the-supporter",
+      label: "Wellbeing for the Supporter",
+      desc: "Resources to help supporters care for their own wellbeing, navigate their responsibilities, and build sustainable ways of showing up for young people.",
     },
   ];
 
-  const downloads = [
-    {
-      title: "Conversation Starters with Teens",
-      desc: "Easy questions to open meaningful conversations.",
-      type: "PDF",
-      size: "1.2 MB",
-    },
-    {
-      title: "Recognizing Signs of Stress in Teenagers",
-      desc: "A quick guide for parents and educators.",
-      type: "PDF",
-      size: "1.5 MB",
-    },
-    {
-      title: "Creating Emotionally Safe Spaces",
-      desc: "Practical steps for families, classrooms, and communities.",
-      type: "PDF",
-      size: "1.1 MB",
-    },
-    {
-      title: "Self-Care Checklist for Busy Adults",
-      desc: "Simple daily practices to care for yourself.",
-      type: "DOCX",
-      size: "0.8 MB",
-    },
-    {
-      title: "Guide to Active Listening",
-      desc: "Build trust and connection through listening.",
-      type: "PDF",
-      size: "0.9 MB",
-    },
-  ];
-
-  const videos = [
-    {
-      title: "Understanding Teen Behavior",
-      desc: "What’s behind the behavior and how we can respond with empathy.",
-      duration: "6:15",
-      thumbnail: "/images/video-1.png",
-    },
-    {
-      title: "Building Stronger Connections",
-      desc: "Practical ways to build trust and deepen your connection with teens.",
-      duration: "8:23",
-      thumbnail: "/images/video-2.png",
-    },
-    {
-      title: "Supporting Teen Mental Health",
-      desc: "Key ways parents and educators can support mental wellbeing.",
-      duration: "7:02",
-      thumbnail: "/images/video-3.png",
-    },
-    {
-      title: "Creating Supportive Schools",
-      desc: "Strategies for educators to build safe, inclusive, and supportive environments.",
-      duration: "9:10",
-      thumbnail: "/images/video-4.png",
-    },
-  ];
-
-  const research = [
-    {
-      icon: Atom,
-      title: "Research Summaries",
-      desc: "Key findings on teenage mental health and wellbeing.",
-    },
-    {
-      icon: FileText,
-      title: "Reports & Guides",
-      desc: "In-depth guides and reports from trusted organizations.",
-    },
-    {
-      icon: BookOpen,
-      title: "Recommended Reading",
-      desc: "Books and articles we recommend.",
-    },
-    {
-      icon: Library,
-      title: "Reference Library",
-      desc: "A growing collection of useful references.",
-    },
-  ];
+  const popularDownloads = downloadCategories.map((category) => ({
+    ...category.downloads[0],
+    fileName: `${category.downloads[0].title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")}-placeholder.pdf`,
+  }));
 
   return (
     <div className="bg-[#FAF9F6] min-h-screen font-sans text-stone-800">
@@ -145,25 +69,25 @@ export default function Resources() {
           <>
             Knowledge. Tools.
             <br />
-            Stronger together.
+            Understand more. Support better.
           </>
         }
-        description="Explore helpful articles, guides, and tools designed to support parents, educators, and communities in fostering the emotional wellbeing of teenagers."
+        description="Explore articles, practical guides, and helpful tools designed to equip parents, caregivers, and educators to better understand adolescent wellbeing and respond with greater care."
         imageUrl="/images/resources-hero.png"
         imageAlt="Resource materials and a book on a desk"
       >
         <div className="inline-flex items-start gap-4 bg-[#F1F2EC] rounded-lg px-5 py-4 max-w-md">
           <Leaf className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
           <p className="text-stone-700 text-sm font-medium leading-relaxed">
-            All resources are evidence-informed, practical, and created with
-            real-world use in mind.
+            Thoughtful resources, grounded in relevant knowledge and designed
+            for real-life situations.
           </p>
         </div>
       </HeroSection>
 
       {/* Browse by Topic */}
       <section className="bg-white py-16 lg:py-24 border-t border-stone-100">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             Browse by Topic
@@ -171,11 +95,11 @@ export default function Resources() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-12" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-            {topics.map(({ icon: Icon, label, desc }, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {topics.map(({ icon: Icon, id, label, desc }) => (
               <Link
-                key={idx}
-                href="#"
+                key={id}
+                href={`/resources/downloads#${id}`}
                 className="group bg-white border border-stone-200 rounded-xl p-6 flex flex-col items-center text-center hover:border-primary hover:shadow-md transition-all"
               >
                 <div className="w-16 h-16 bg-[#F1F2EC] rounded-full flex items-center justify-center mb-4">
@@ -199,7 +123,7 @@ export default function Resources() {
 
       {/* Popular Downloads & Featured Article */}
       <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Left - Popular Downloads */}
             <div className="lg:col-span-7">
@@ -217,7 +141,7 @@ export default function Resources() {
               </div>
 
               <div className="bg-[#F4F5F0] rounded-xl border border-stone-100 divide-y divide-stone-200">
-                {downloads.map(({ title, desc, type, size }, idx) => (
+                {popularDownloads.map(({ title, description, fileName }, idx) => (
                   <div
                     key={idx}
                     className="flex items-center gap-4 p-5 hover:bg-white/60 transition-colors"
@@ -225,7 +149,7 @@ export default function Resources() {
                     <div className="w-12 h-12 bg-[#F1F2EC] rounded-lg flex flex-col items-center justify-center flex-shrink-0">
                       <FileText className="w-4 h-4 text-primary" />
                       <span className="text-[9px] font-bold text-primary tracking-wide mt-0.5">
-                        {type === "DOCX" ? "DOC" : type}
+                        PDF
                       </span>
                     </div>
 
@@ -233,18 +157,21 @@ export default function Resources() {
                       <h3 className="font-serif font-bold text-primary text-base leading-snug">
                         {title}
                       </h3>
-                      <p className="text-xs text-stone-600 mt-1">{desc}</p>
+                      <p className="text-xs text-stone-600 mt-1 line-clamp-2">
+                        {description}
+                      </p>
                       <p className="text-xs text-stone-500 mt-1">
-                        {type} • {size}
+                        Temporary placeholder file
                       </p>
                     </div>
 
-                    <button
-                      type="button"
+                    <DownloadPlaceholder
+                      title={title}
+                      description={description}
+                      fileName={fileName}
+                      label="Download"
                       className="bg-white border border-stone-300 text-stone-800 hover:border-primary hover:text-primary px-5 py-2 rounded-md text-sm font-semibold transition-colors whitespace-nowrap flex-shrink-0"
-                    >
-                      Download
-                    </button>
+                    />
                   </div>
                 ))}
               </div>
@@ -264,23 +191,17 @@ export default function Resources() {
                 />
                 <div className="p-8">
                   <p className="text-xs font-bold tracking-widest text-primary uppercase mb-3">
-                    Communication
+                    Featured Article
                   </p>
                   <h3 className="font-serif font-bold text-primary text-xl lg:text-2xl mb-4 leading-snug text-balance">
-                    How to Talk So Teens Will Listen (and Listen So Teens Will
-                    Talk)
+                    Article update coming soon
                   </h3>
                   <p className="text-sm text-stone-600 leading-relaxed mb-6">
-                    Practical tips to improve communication, build trust, and
-                    strengthen your relationship with your teenager.
+                    This space will feature the next article when it is ready.
                   </p>
-                  <Link
-                    href="#"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Read Article
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <span className="text-sm font-semibold text-stone-500">
+                    New article coming soon
+                  </span>
                 </div>
               </div>
             </div>
@@ -289,105 +210,28 @@ export default function Resources() {
       </section>
 
       {/* Videos & Learning */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="videos" className="bg-white py-16 lg:py-24">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between gap-6 mb-8">
             <h2 className="text-xs sm:text-sm font-bold tracking-widest text-stone-800 uppercase">
               Videos &amp; Learning
             </h2>
-            <Link
-              href="#"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:underline whitespace-nowrap"
-            >
-              View All Videos
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <span className="text-xs sm:text-sm text-stone-500">
+              7 short learning videos — previews available
+            </span>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {videos.map(({ title, desc, duration, thumbnail }, idx) => (
-              <Link key={idx} href="#" className="group">
-                <div className="relative overflow-hidden rounded-xl mb-4 h-44">
-                  <img
-                    src={thumbnail}
-                    alt={title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/15 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                    <span className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                      <Play className="w-5 h-5 text-white fill-white ml-0.5" />
-                    </span>
-                  </div>
-                  <span className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded">
-                    {duration}
-                  </span>
-                </div>
-                <h3 className="font-semibold text-stone-800 text-sm mb-2 group-hover:text-primary transition-colors">
-                  {title}
-                </h3>
-                <p className="text-xs text-stone-600 leading-relaxed">{desc}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Research & Reading */}
-      <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-6 mb-8">
-            <h2 className="text-xs sm:text-sm font-bold tracking-widest text-stone-800 uppercase">
-              Research &amp; Reading
-            </h2>
-            <Link
-              href="#"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:underline whitespace-nowrap"
-            >
-              View All Research
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="bg-[#F4F5F0] rounded-xl border border-stone-100 p-8 lg:p-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 divide-y sm:divide-y-0 lg:divide-x divide-stone-200">
-              {/* Intro */}
-              <div className="flex items-start gap-5 lg:pr-6">
-                <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                  <BookOpen className="w-7 h-7 text-white" />
-                </div>
-                <p className="text-sm text-stone-700 leading-relaxed">
-                  Explore research, reports, and recommended reading to stay
-                  informed and inspired.
-                </p>
-              </div>
-
-              {/* Categories */}
-              {research.map(({ icon: Icon, title, desc }, idx) => (
-                <div key={idx} className="pt-8 sm:pt-0 lg:px-6">
-                  <Icon className="w-6 h-6 text-primary mb-4" />
-                  <h3 className="font-serif font-bold text-primary text-base mb-2 leading-snug">
-                    {title}
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-4">
-                    {desc}
-                  </p>
-                  <Link
-                    href="#"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                  >
-                    Explore
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
+          <VideoLearningList
+            videos={resourceVideos.map((video, index) => ({
+              ...video,
+              thumbnail: `/images/video-${(index % 4) + 1}.png`,
+            }))}
+          />
         </div>
       </section>
 
       {/* Newsletter CTA */}
       <section className="bg-[#FAF9F6] pb-12 lg:pb-20">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="bg-primary text-primary-foreground rounded-2xl px-6 py-10 sm:px-10 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="flex items-start gap-5">
               <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">

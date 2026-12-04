@@ -7,16 +7,13 @@ import {
   Users,
   Lightbulb,
   ShieldCheck,
-  Brain,
-  Sun,
+  MessageCircle,
   BookOpen,
-  UserRound,
   ClipboardCheck,
   SlidersHorizontal,
   HeartHandshake,
   CheckCircle,
   Calendar,
-  Download,
   Leaf,
   ArrowRight,
   MessagesSquare,
@@ -25,102 +22,87 @@ import {
   MapPin,
   Quote,
 } from "lucide-react";
+import DownloadPlaceholder from "../../components/DownloadPlaceholder";
 
 export default function InstitutionalTraining() {
   const whoWeServe = [
-    "Schools (Primary & Secondary)",
-    "School Districts",
-    "NGOs & Community Organizations",
-    "Faith-Based Organizations",
-    "Youth-Serving Institutions",
+    "Primary and Secondary Schools",
+    "Parents and Caregiver Networks",
+    "NGOs and Community-Based Organisations",
+    "Youth-Serving Organisations",
+    "Faith-Based and Other Community Institutions",
   ];
 
   const trainingAreas = [
     {
       icon: Users,
-      title: "Teenage Emotional Wellbeing",
-      desc: "Understanding teens and supporting their mental and emotional health.",
+      title: "Understanding Adolescent Wellbeing",
+      desc: "Build a clearer understanding of adolescence, emotional wellbeing, common challenges, and the factors that shape young people’s experiences.",
     },
     {
       icon: Lightbulb,
-      title: "Recognizing & Responding to Distress",
-      desc: "Identifying signs early and responding with care and confidence.",
+      title: "Recognising Distress and Responding with Care",
+      desc: "Develop awareness of signs that an adolescent may be struggling and learn how to respond with empathy, appropriate support, and sound judgement.",
+    },
+    {
+      icon: MessageCircle,
+      title: "Communication and Supportive Relationships",
+      desc: "Strengthen listening, communication, and relationship-building skills to help adults navigate difficult conversations and build trust with adolescents.",
     },
     {
       icon: ShieldCheck,
-      title: "Crisis Response Training",
-      desc: "Building safe, effective systems for crisis prevention and response.",
-    },
-    {
-      icon: Brain,
-      title: "Trauma-Informed Practice",
-      desc: "Applying trauma-informed principles in school and organizational settings.",
-    },
-    {
-      icon: Sun,
-      title: "Positive School Climate",
-      desc: "Strengthening relationships, communication, and a culture of belonging.",
+      title: "Creating Supportive Environments for Adolescents",
+      desc: "Reflect on everyday practices, relationships, and institutional environments that help adolescents feel safe, respected, included, and able to seek support.",
     },
   ];
 
-  const whyPartner = [
+  const teamGains = [
     {
       icon: BookOpen,
-      title: "Evidence-Informed",
-      desc: "Our trainings are grounded in research and best practices.",
+      title: "Greater Understanding",
+      desc: "Help staff make better sense of adolescent behaviour, emotional experiences, and common wellbeing challenges.",
     },
     {
-      icon: UserRound,
-      title: "Experienced Facilitators",
-      desc: "Our team brings professional expertise and real-world experience.",
+      icon: MessagesSquare,
+      title: "More Confident Conversations",
+      desc: "Equip staff with practical ways to listen, communicate, and approach sensitive conversations with greater care.",
     },
     {
       icon: ClipboardCheck,
-      title: "Practical & Applicable",
-      desc: "Tools and strategies your team can use immediately in real settings.",
+      title: "Skills for Everyday Situations",
+      desc: "Focus on approaches participants can practise and apply in their daily interactions with adolescents.",
     },
     {
       icon: SlidersHorizontal,
-      title: "Customizable",
-      desc: "We tailor each training to your context, challenges, and goals.",
+      title: "Training Relevant to Your Context",
+      desc: "Shape the learning experience around your institution’s setting, participants, and identified priorities.",
     },
     {
       icon: HeartHandshake,
-      title: "Ongoing Support",
-      desc: "We don't just train—we partner with you for lasting impact.",
+      title: "A Shared Approach to Support",
+      desc: "Create opportunities for staff to develop a common understanding of adolescent wellbeing and how they can contribute to a more supportive environment.",
     },
   ];
 
   const testimonials = [
     {
       quote:
-        "The training was practical, relevant, and empowering. Our staff left feeling more equipped and confident to support our students.",
-      author: "Head Teacher",
-      school: "Lusaka Secondary School",
+        "My training with Crack and Heal was very impactful. I learnt a lot of cases and issues I handle every day as a teacher without noticing they’re a crisis. From the training, I’ve come to understand how to identify the signs and how to handle them.",
+      author: "Educator",
+      school: "Crisis Response Readiness Training",
     },
     {
       quote:
-        "Crack and Heal understood our needs and delivered a workshop that made a real difference in our school community.",
-      author: "School Counsellor",
-      school: "Private School, Ndola",
+        "Among the things I found valuable was crisis management. I learnt the warning signs to look out for in identification of crisis, which helped me understand how to respond appropriately.",
+      author: "Class Teacher",
+      school: "Crisis Response Readiness Training",
     },
     {
       quote:
-        "One of the best professional trainings we've had. Engaging, informative, and immediately applicable.",
-      author: "Program Manager",
-      school: "Youth Empowerment Foundation",
+        "The way the facilitators were engaging us, that’s a thumbs up. The training was made fun.",
+      author: "Teacher",
+      school: "Crisis Response Readiness Training",
     },
-  ];
-
-  // Placeholder brand logos (same working CDN set as the home page's "Trusted By"
-  // wall). Swap these for real partner logos when available.
-  const partnerLogos = [
-    { src: "https://cdn.simpleicons.org/google/333333", alt: "Google" },
-    { src: "https://cdn.simpleicons.org/intel/333333", alt: "Intel" },
-    { src: "https://cdn.simpleicons.org/cisco/333333", alt: "Cisco" },
-    { src: "https://cdn.simpleicons.org/toyota/333333", alt: "Toyota" },
-    { src: "https://cdn.simpleicons.org/bluesky/333333", alt: "Bluesky" },
-    { src: "https://cdn.simpleicons.org/appstore/333333", alt: "App Store" },
   ];
 
   return (
@@ -132,12 +114,12 @@ export default function InstitutionalTraining() {
         label="INSTITUTIONAL TRAINING"
         title={
           <>
-            Stronger systems.
+            Stronger teams.
             <br />
-            Healthier communities.
+            More supportive environments.
           </>
         }
-        description="We partner with schools and organizations to build the knowledge, skills, and systems needed to support teenage emotional wellbeing and create safe, supportive environments."
+        description="We partner with institutions and communities to equip the adults who support adolescents with practical knowledge and skills to better understand adolescent wellbeing, respond to challenges with care, and create environments where young people feel supported."
         imageUrl="/images/training-hero.png"
         imageAlt="Professional facilitator leading a workshop"
         cta={
@@ -149,20 +131,22 @@ export default function InstitutionalTraining() {
               <Calendar className="w-5 h-5 mr-2" />
               Book a Training Consultation
             </Link>
-            <Link
-              href="/resources/downloads"
-              className="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary/5 px-6 py-3 rounded-md font-semibold transition-colors"
-            >
-              <Download className="w-5 h-5 mr-2" />
-              Download Our Overview
-            </Link>
+            <div className="flex flex-col gap-1">
+              <DownloadPlaceholder
+                title="Crack & Heal Training Overview"
+                description="A temporary overview placeholder. The final training overview will be added when it is supplied."
+                fileName="crack-and-heal-training-overview-placeholder.pdf"
+                label="Download Our Training Overview"
+                className="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary/5 px-6 py-3 rounded-md font-semibold transition-colors"
+              />
+            </div>
           </div>
         }
       />
 
       {/* Who We Serve & Training Areas */}
       <section className="bg-white py-16 lg:py-24 border-t border-stone-100">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
             {/* Left - Who We Serve */}
             <div className="lg:col-span-4 pr-0 lg:pr-6">
@@ -174,7 +158,8 @@ export default function InstitutionalTraining() {
               </h2>
               <p className="text-stone-700 mb-8 leading-relaxed text-sm lg:text-base">
                 Our trainings are designed for institutions committed to
-                supporting the emotional wellbeing of teenagers.
+                supporting adolescent wellbeing by equipping the adults who work
+                with young people.
               </p>
               <ul className="space-y-4">
                 {whoWeServe.map((item, idx) => (
@@ -197,7 +182,7 @@ export default function InstitutionalTraining() {
                 We offer practical, evidence-informed trainings tailored to your
                 team&apos;s needs.
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {trainingAreas.map(({ icon: Icon, title, desc }, idx) => (
                   <div
                     key={idx}
@@ -222,7 +207,7 @@ export default function InstitutionalTraining() {
 
       {/* Key CTA Banner */}
       <section className="bg-[#FAF9F6] py-8 lg:py-12">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="bg-primary text-primary-foreground rounded-2xl px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
@@ -230,12 +215,12 @@ export default function InstitutionalTraining() {
               </div>
               <div>
                 <h3 className="text-xl sm:text-2xl font-serif font-bold mb-2 leading-snug text-balance">
-                  Let&apos;s build a stronger, more supportive environment for
-                  our teens—together.
+                  Let&apos;s strengthen the support your team provides.
                 </h3>
                 <p className="text-primary-foreground/80 text-sm sm:text-base">
-                  We&apos;ll work with you to understand your needs and create a
-                  training that fits your goals.
+                  Begin a conversation with us about your institution, the
+                  challenges your team is navigating, and the support
+                  you&apos;re looking for.
                 </p>
               </div>
             </div>
@@ -252,16 +237,16 @@ export default function InstitutionalTraining() {
 
       {/* Why Partner Section */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
-            Why Partner with Crack and Heal?
+            What Your Team Gains
             <span className="h-px w-12 bg-stone-300"></span>
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-12" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
-            {whyPartner.map(({ icon: Icon, title, desc }, idx) => (
+            {teamGains.map(({ icon: Icon, title, desc }, idx) => (
               <div key={idx} className="flex flex-col items-center text-center">
                 <div className="w-16 h-16 bg-[#F1F2EC] rounded-full flex items-center justify-center mb-4">
                   <Icon className="w-7 h-7 text-primary" />
@@ -278,7 +263,7 @@ export default function InstitutionalTraining() {
 
       {/* Training in Action */}
       <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12 text-center">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             Training in Action
@@ -286,39 +271,52 @@ export default function InstitutionalTraining() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-4" />
           <p className="text-stone-700 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Moments from our workshops and trainings.
+            A look inside CH’s workshops, training sessions, and shared learning
+            experiences.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
-            {["training-1", "training-2", "training-3", "training-4", "training-5"].map(
-              (img, idx) => (
+          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3 xl:columns-5 mb-10">
+            {[
+              { src: "training-1", aspect: "aspect-[4/3]" },
+              { src: "training-2", aspect: "aspect-square" },
+              { src: "training-3", aspect: "aspect-[3/4]" },
+              { src: "training-4", aspect: "aspect-[4/3]" },
+              { src: "training-5", aspect: "aspect-square" },
+            ].map((image, idx) => (
+              <div
+                key={image.src}
+                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-white sm:mb-5"
+              >
                 <img
-                  key={idx}
-                  src={`/images/${img}.png`}
+                  src={`/images/${image.src}.png`}
                   alt={`Training moment ${idx + 1}`}
-                  className="w-full h-48 object-cover rounded-xl"
+                  className={`block w-full ${image.aspect} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
                 />
-              )
-            )}
+              </div>
+            ))}
           </div>
 
           <Link
-            href="#"
+            href="/gallery"
             className="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary/5 px-6 py-2.5 rounded-md text-sm font-semibold transition-colors"
           >
-            See More Moments
+            View Gallery
           </Link>
         </div>
       </section>
 
       {/* Testimonials */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-12 text-center flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             What Our Partners Say
             <span className="h-px w-12 bg-stone-300"></span>
           </h3>
+          <p className="text-center text-stone-600 -mt-8 mb-10">
+            Hear from the educators and organisations who have taken part in
+            CH’s learning experiences.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {testimonials.map(({ quote, author, school }, idx) => (
@@ -346,8 +344,8 @@ export default function InstitutionalTraining() {
       </section>
 
       {/* Partner Logos */}
-      <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="partners" className="bg-[#FAF9F6] py-16 lg:py-24">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-center mb-12">
             <div className="flex-grow h-px bg-stone-200"></div>
             <h3 className="px-6 text-sm font-bold tracking-widest text-stone-700 uppercase text-center">
@@ -356,55 +354,51 @@ export default function InstitutionalTraining() {
             <div className="flex-grow h-px bg-stone-200"></div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 sm:gap-12 items-center justify-items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
-            {partnerLogos.map((logo) => (
-              <img
-                key={logo.alt}
-                src={logo.src}
-                alt={`${logo.alt} logo`}
-                className="h-8 md:h-10 object-contain"
-              />
-            ))}
+          <div className="rounded-xl border border-dashed border-stone-300 bg-white/70 px-6 py-10 text-center">
+            <p className="text-sm text-stone-600">
+              Partner names and logos will be added here.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
       <section className="bg-white py-12 lg:py-20">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="rounded-2xl bg-[#F4F5F0] px-6 py-12 sm:p-16 flex flex-col items-center text-center">
             <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center mb-6">
               <MessagesSquare className="w-7 h-7 text-white" />
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-800 mb-4 leading-tight text-balance max-w-2xl">
-              Ready to strengthen your team and support your students?
+              Let&apos;s equip your team to better support adolescents.
             </h2>
             <p className="text-stone-700 leading-relaxed text-sm sm:text-base mb-8 max-w-2xl">
-              Let&apos;s start a conversation about how we can partner with your
-              institution.
+              While every institution experiences its own challenges, explore a
+              practical, tailored learning experience that strengthens how you
+              support adolescent wellbeing.
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3.5 rounded-md font-semibold transition-colors"
             >
-              Book a Consultation
+              Book a Training Consultation
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-10 text-sm text-stone-700">
               <a
-                href="tel:+260000000000"
+                href="tel:+254712182521"
                 className="flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                +260 000 000 000
+                +254 712 182 521
               </a>
               <a
-                href="mailto:hello@crackandheal.com"
+                href="mailto:crackandheal@gmail.com"
                 className="flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-                hello@crackandheal.com
+                crackandheal@gmail.com
               </a>
               <span className="flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0" />

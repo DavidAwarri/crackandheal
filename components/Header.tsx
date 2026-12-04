@@ -15,13 +15,14 @@ export default function Header() {
     {
       label: "Institutional Training", href: "/institutional-training"},
     { label: "Public Workshops", href: "/public-workshops" },
+    { label: "Gallery", href: "/gallery" },
     { label: "Resources", href: "/resources" },
     { label: "Contact Us", href: "/contact" },
   ];
 
   return (
     <header className="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
-      <nav className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+      <nav className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">

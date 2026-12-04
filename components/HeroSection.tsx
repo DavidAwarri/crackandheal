@@ -41,7 +41,7 @@ export default function HeroSection({
       )}
 
       {/* Foreground Content */}
-      <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-16 sm:py-24">
+      <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12 w-full relative z-10 py-16 sm:py-24">
         <div className="max-w-xl lg:max-w-2xl">
           {label && (
             <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-4">

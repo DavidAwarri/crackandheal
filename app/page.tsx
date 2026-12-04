@@ -22,19 +22,19 @@ export default function Home() {
 
   const quotes = [
     {
-      text: "The training was practical, relatable, and deeply impactful. Our teachers left feeling equipped and empowered.",
-      author: "Guidance Counselor",
-      role: "High School",
+      text: "The ‘SAFER’ technique is amazing! I think that was my major takeaway. With this tool, I believe I will be able to solve learners’ problems with ease and from a point of knowledge.",
+      author: "Teacher",
+      role: "Crisis Response Readiness Training",
     },
     {
-      text: "A truly transformative experience for our staff. We now have a shared language to support our students more effectively.",
-      author: "School Principal",
-      role: "Middle School",
+      text: "I learnt that safe spaces are not just physical spaces, and that wherever I am, I can represent the safe space. I also learnt that not all signs constitute as crisis because some can be part of their developmental stages.",
+      author: "School administrator",
+      role: "Crisis Response Readiness Training",
     },
     {
-      text: "The tools provided are simple yet profoundly effective. I feel much more confident in my interactions with teenagers.",
-      author: "Lead Educator",
-      role: "Community Center",
+      text: "What I found valuable was learning how to de-escalate a panic attack and how to regulate myself first before stepping in to help.",
+      author: "Teacher",
+      role: "Crisis Response Readiness Training",
     },
   ];
 
@@ -55,12 +55,12 @@ export default function Home() {
           <>
             Better support.
             <br />
-            Stronger relationships.
+            Begins.
             <br />
-            Healthier teenagers.
+            With understanding.
           </>
         }
-        description="We equip parents, teachers, and schools with practical, evidence-informed tools to understand and support teenage emotional wellbeing."
+        description="We equip parents, caregivers, and educators with the knowledge, skills, and confidence to understand adolescent wellbeing and respond with greater care."
         imageUrl="/images/hero-home.png"
         imageAlt="Adult and teenager having a meaningful conversation"
         cta={
@@ -70,7 +70,7 @@ export default function Home() {
               className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md font-semibold transition-colors shadow-sm"
             >
               <Landmark className="w-5 h-5 mr-2" />
-              Bring a Workshop to Your School
+              Bring CH to Your School
             </Link>
             <Link
               href="/public-workshops"
@@ -92,7 +92,7 @@ export default function Home() {
 
       {/* Why This Work Matters & We Work With */}
       <section className="bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
             {/* Left Column (Takes up 5/12 columns on desktop) */}
             <div className="lg:col-span-5 pr-0 lg:pr-6">
@@ -100,20 +100,21 @@ export default function Home() {
                 Why This Work Matters
               </h3>
               <h2 className="text-3xl lg:text-4xl font-bold text-primary mb-6 leading-tight font-serif text-balance">
-                Adults want the best for teenagers—many just need the right
+                Adults want the best for adolescents. Many just need the right
                 support to know how.
               </h2>
               <p className="text-stone-700 mb-8 leading-relaxed text-sm lg:text-base">
-                Adolescence is a time of change, pressure, and big emotions.
-                When adults understand more and respond with the right tools,
-                teenagers feel safer, more supported, and more able to thrive.
+                Adolescence is a time of change, pressure, and unpredictable
+                emotions. When adults understand more and respond with the
+                right tools, adolescents feel safer, more supported, and more
+                able to thrive.
               </p>
 
               <div className="flex items-start gap-4">
                 <Leaf className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                 <p className="text-sm text-stone-700 italic font-serif">
-                  We're here to walk alongside the adults who show up for
-                  teenagers every day.
+                  We&apos;re here to equip the adults who show up for
+                  adolescents every day.
                 </p>
               </div>
             </div>
@@ -136,8 +137,8 @@ export default function Home() {
                     Caregivers
                   </h4>
                   <p className="text-xs text-stone-600 leading-relaxed px-2">
-                    Gain confidence and practical skills to support your teen
-                    with understanding and love.
+                    Build the knowledge, confidence, and practical skills to
+                    understand your teen and respond with greater care.
                   </p>
                 </div>
 
@@ -151,8 +152,9 @@ export default function Home() {
                     Educators
                   </h4>
                   <p className="text-xs text-stone-600 leading-relaxed px-2">
-                    Learn strategies to create emotionally safe classrooms and
-                    support student wellbeing.
+                    Develop practical skills to recognise signs of distress,
+                    respond appropriately, and create supportive learning
+                    environments.
                   </p>
                 </div>
 
@@ -166,8 +168,9 @@ export default function Home() {
                     Organizations
                   </h4>
                   <p className="text-xs text-stone-600 leading-relaxed px-2">
-                    Strengthen your systems with tailored trainings and
-                    workshops.
+                    Strengthen your approach to adolescent wellbeing through
+                    tailored workshops and practical, evidence-informed
+                    training.
                   </p>
                 </div>
 
@@ -180,8 +183,8 @@ export default function Home() {
                     Communities
                   </h4>
                   <p className="text-xs text-stone-600 leading-relaxed px-2 lg:mt-6">
-                    Build compassionate communities where teenagers feel seen,
-                    heard, and valued.
+                    Build more understanding and supportive communities where
+                    adolescents feel seen, heard, and valued.
                   </p>
                 </div>
               </div>
@@ -192,7 +195,7 @@ export default function Home() {
 
       {/* Trusted By Stats & Testimonial */}
       <section className="bg-[#e8e9e2] py-12 md:py-16">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:items-stretch">
             {/* Left Side: Title and Stats */}
             <div className="lg:w-2/3 flex flex-col justify-center">
@@ -206,34 +209,28 @@ export default function Home() {
                 <div className="text-center flex flex-col items-center">
                   <Users className="w-9 h-9 text-primary mb-4 fill-primary" />
                   <span className="text-3xl lg:text-4xl font-serif font-bold text-primary mb-2">
-                    350+
+                    70+
                   </span>
                   <span className="text-xs text-stone-600 uppercase tracking-wider font-medium">
-                    Participants
-                    <br />
-                    Reached
-                  </span>
-                </div>
-                <div className="text-center flex flex-col items-center">
-                  <Landmark className="w-9 h-9 text-primary mb-4 fill-primary" />
-                  <span className="text-3xl lg:text-4xl font-serif font-bold text-primary mb-2">
-                    12+
-                  </span>
-                  <span className="text-xs text-stone-600 uppercase tracking-wider font-medium">
-                    Schools & Organizations
-                    <br />
-                    Partnered
+                    Participants reached
                   </span>
                 </div>
                 <div className="text-center flex flex-col items-center">
                   <CalendarDays className="w-9 h-9 text-primary mb-4" />
                   <span className="text-3xl lg:text-4xl font-serif font-bold text-primary mb-2">
-                    20+
+                    6
                   </span>
                   <span className="text-xs text-stone-600 uppercase tracking-wider font-medium">
-                    Workshops & Trainings
-                    <br />
-                    Delivered
+                    Workshops &amp; trainings delivered
+                  </span>
+                </div>
+                <div className="text-center flex flex-col items-center">
+                  <Landmark className="w-9 h-9 text-primary mb-4 fill-primary" />
+                  <span className="text-3xl lg:text-4xl font-serif font-bold text-primary mb-2">
+                    5
+                  </span>
+                  <span className="text-xs text-stone-600 uppercase tracking-wider font-medium">
+                    Schools &amp; organizations engaged
                   </span>
                 </div>
                 <div className="text-center flex flex-col items-center">
@@ -242,9 +239,7 @@ export default function Home() {
                     96%
                   </span>
                   <span className="text-xs text-stone-600 uppercase tracking-wider font-medium">
-                    Felt More Confident
-                    <br />
-                    Supporting Teens
+                    Participants reporting increased confidence
                   </span>
                 </div>
               </div>
@@ -297,7 +292,7 @@ export default function Home() {
 
       {/* Inside Our Workshops Gallery */}
       <section className="py-20 text-center">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <h3 className="text-sm font-bold tracking-widest text-stone-800 uppercase mb-2 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-stone-300"></span>
             Inside Our Workshops
@@ -305,55 +300,54 @@ export default function Home() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-10" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-            <div>
-              <img
-                src="/images/training-1.png"
-                alt="Real conversations"
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
-              <p className="font-semibold text-primary">Real conversations.</p>
-            </div>
-            <div>
-              <img
-                src="/images/training-2.png"
-                alt="Practical learning"
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
-              <p className="font-semibold text-primary">Practical learning.</p>
-            </div>
-            <div>
-              <img
-                src="/images/training-3.png"
-                alt="Lasting impact"
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
-              <p className="font-semibold text-primary">Lasting impact.</p>
-            </div>
-            <div>
-              <img
-                src="/images/training-4.png"
-                alt="Stronger communities"
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
-              <p className="font-semibold text-primary">
-                Stronger communities.
-              </p>
-            </div>
+          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-4 mb-10">
+            {[
+              {
+                src: "/images/training-1.png",
+                alt: "Conversations that build understanding",
+                aspect: "aspect-[4/3]",
+              },
+              {
+                src: "/images/training-2.png",
+                alt: "Practical skills for everyday support",
+                aspect: "aspect-square",
+              },
+              {
+                src: "/images/training-3.png",
+                alt: "Learning we can put into practice",
+                aspect: "aspect-[3/4]",
+              },
+              {
+                src: "/images/training-4.png",
+                alt: "Stronger support, together",
+                aspect: "aspect-[4/3]",
+              },
+            ].map((image) => (
+              <div
+                key={image.src}
+                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-white sm:mb-5"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className={`block w-full ${image.aspect} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
+                />
+              </div>
+            ))}
           </div>
 
           <Link
-            href="#"
+            href="/gallery"
             className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2 rounded-md text-sm font-semibold transition-colors"
           >
-            View More Moments
+            View Gallery
           </Link>
         </div>
       </section>
 
       {/* Call to Action Section (Split Design) */}
       <section className="py-12 lg:py-16 bg-white">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row overflow-hidden rounded-2xl bg-[#F4F5F0]">
             {/* Image Side */}
             <div className="lg:w-[45%] h-64 sm:h-80 lg:h-auto">
@@ -370,12 +364,14 @@ export default function Home() {
                 <Leaf className="w-7 h-7 text-white" />
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-800 mb-4 leading-tight">
-                Let's create safer, healthier spaces for teenagers—together.
+                Let&apos;s create more supportive spaces for adolescents,
+                together.
               </h2>
               <p className="text-stone-700 mb-8 leading-relaxed text-sm sm:text-base max-w-lg">
-                Whether you're a parent, teacher, school leader, or community
-                member, you don't have to navigate this alone. We're here to
-                support you.
+                Whether you&apos;re a parent, caregiver, educator, or part of a
+                school or community, CH offers practical learning experiences
+                to help you better understand adolescent wellbeing and respond
+                with greater care.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
@@ -383,14 +379,14 @@ export default function Home() {
                   className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3.5 rounded-md text-sm font-semibold transition-colors"
                 >
                   <Landmark className="w-4 h-4 mr-2" />
-                  Bring a Workshop to Your School
+                  Explore Workshops for Your School
                 </Link>
                 <Link
                   href="/public-workshops"
                   className="inline-flex items-center justify-center bg-yellow-400 hover:bg-yellow-500 text-stone-900 px-6 py-3.5 rounded-md text-sm font-semibold transition-colors"
                 >
                   <Users className="w-4 h-4 mr-2" />
-                  View Upcoming Workshops
+                  Find Your Next Workshop
                 </Link>
               </div>
             </div>
@@ -400,7 +396,7 @@ export default function Home() {
 
       {/* Trusted By Section */}
       <section className="py-12 lg:py-16 bg-white">
-        <div className="max-w-375 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-375 mx-auto px-6 sm:px-8 lg:px-12">
           {/* Header with horizontal lines */}
           <div className="flex items-center justify-center mb-12">
             <div className="flex-grow h-px bg-stone-200"></div>
@@ -410,38 +406,11 @@ export default function Home() {
             <div className="flex-grow h-px bg-stone-200"></div>
           </div>
 
-          {/* Logos Grid (Images Only) */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 sm:gap-12 items-center justify-items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
-            <img
-              src="https://cdn.simpleicons.org/bluesky/333333"
-              alt="Bluesky Logo"
-              className="h-8 md:h-10 object-contain"
-            />
-            <img
-              src="https://cdn.simpleicons.org/google/333333"
-              alt="Google Logo"
-              className="h-8 md:h-10 object-contain"
-            />
-            <img
-              src="https://cdn.simpleicons.org/toyota/333333"
-              alt="Toyota Logo"
-              className="h-10 md:h-12 object-contain"
-            />
-            <img
-              src="https://cdn.simpleicons.org/intel/333333"
-              alt="Intel Logo"
-              className="h-10 md:h-12 object-contain"
-            />
-            <img
-              src="https://cdn.simpleicons.org/cisco/333333"
-              alt="Cisco Logo"
-              className="h-8 md:h-10 object-contain"
-            />
-            <img
-              src="https://cdn.simpleicons.org/appstore/333333"
-              alt="App Store Logo"
-              className="h-10 md:h-12 object-contain"
-            />
+          <div className="rounded-xl border border-dashed border-stone-300 bg-[#F4F5F0] px-6 py-10 text-center">
+            <p className="text-sm text-stone-600">
+              School and organization partners will be featured here when
+              confirmed.
+            </p>
           </div>
         </div>
       </section>
