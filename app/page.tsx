@@ -300,39 +300,31 @@ export default function Home() {
           </h3>
           <Leaf className="w-5 h-5 text-primary mx-auto mb-10" />
 
-          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-4 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
             {[
               {
                 src: "/images/training-1.png",
                 alt: "Conversations that build understanding",
-                aspect: "aspect-[4/3]",
               },
               {
                 src: "/images/training-2.png",
                 alt: "Practical skills for everyday support",
-                aspect: "aspect-square",
               },
               {
                 src: "/images/training-3.png",
                 alt: "Learning we can put into practice",
-                aspect: "aspect-[3/4]",
               },
               {
                 src: "/images/training-4.png",
                 alt: "Stronger support, together",
-                aspect: "aspect-[4/3]",
               },
             ].map((image) => (
-              <div
+              <img
                 key={image.src}
-                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-white sm:mb-5"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className={`block w-full ${image.aspect} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
-                />
-              </div>
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-48 object-cover rounded-xl"
+              />
             ))}
           </div>
 

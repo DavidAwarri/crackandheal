@@ -275,24 +275,20 @@ export default function InstitutionalTraining() {
             experiences.
           </p>
 
-          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3 xl:columns-5 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
             {[
-              { src: "training-1", aspect: "aspect-[4/3]" },
-              { src: "training-2", aspect: "aspect-square" },
-              { src: "training-3", aspect: "aspect-[3/4]" },
-              { src: "training-4", aspect: "aspect-[4/3]" },
-              { src: "training-5", aspect: "aspect-square" },
-            ].map((image, idx) => (
-              <div
-                key={image.src}
-                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-white sm:mb-5"
-              >
-                <img
-                  src={`/images/${image.src}.png`}
-                  alt={`Training moment ${idx + 1}`}
-                  className={`block w-full ${image.aspect} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
-                />
-              </div>
+              "training-1",
+              "training-2",
+              "training-3",
+              "training-4",
+              "training-5",
+            ].map((img, idx) => (
+              <img
+                key={img}
+                src={`/images/${img}.png`}
+                alt={`Training moment ${idx + 1}`}
+                className="w-full h-48 object-cover rounded-xl"
+              />
             ))}
           </div>
 

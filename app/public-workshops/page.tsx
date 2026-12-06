@@ -54,27 +54,22 @@ export default function PublicWorkshops() {
     {
       src: "/images/workshop-past-1.png",
       alt: "Adults taking part in a workshop",
-      aspect: "aspect-[4/3]",
     },
     {
       src: "/images/workshop-past-2.png",
       alt: "Participants sharing perspectives",
-      aspect: "aspect-square",
     },
     {
       src: "/images/workshop-past-3.png",
       alt: "A moment from a past workshop",
-      aspect: "aspect-[3/4]",
     },
     {
       src: "/images/workshop-past-4.png",
       alt: "A group learning together",
-      aspect: "aspect-[4/3]",
     },
     {
       src: "/images/workshop-past-5.png",
       alt: "A shared learning experience",
-      aspect: "aspect-square",
     },
   ];
 
@@ -272,18 +267,14 @@ export default function PublicWorkshops() {
             </Link>
           </div>
 
-          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3 xl:columns-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {pastMoments.map((image) => (
-              <div
+              <img
                 key={image.src}
-                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-white sm:mb-5"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className={`block w-full ${image.aspect} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
-                />
-              </div>
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-44 object-cover rounded-xl"
+              />
             ))}
           </div>
         </div>
